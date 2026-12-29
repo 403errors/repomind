@@ -16,6 +16,7 @@ import {
 } from "@/app/actions";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { formatSize } from "./format-size";
 
 type HistoryRange = "24h" | "1w" | "1m" | "3m";
 type SelectionRange = "24h" | "7d";
@@ -244,14 +245,6 @@ export default function StatsDashboardClient({
 
     const isOnline = (lastSeen: number) => {
         return (currentTime - lastSeen) < 5 * 60 * 1000; // 5 minutes
-    };
-
-    const formatSize = (bytes: number) => {
-        if (bytes === 0) return '0 B';
-        const k = 1024;
-        const sizes = ['B', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     };
 
     const returningUsers = analyticsData.returningUsers30d ?? 0;
